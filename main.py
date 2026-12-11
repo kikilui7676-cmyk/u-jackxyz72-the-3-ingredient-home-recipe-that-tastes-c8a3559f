@@ -1,32 +1,32 @@
-#!/usr/bin/env python3
-"""Three-ingredient recipe that tastes expensive.
-
-Writes one line to $MAKEFUN_OUTPUT_DIR/entry.txt. Deterministic:
-stdlib only, no clock, no randomness, no network. The three cheap
-ingredients are frozen corn, butter, and miso; the trick that makes
-it taste like an izakaya dish is blistering the corn in a dry,
-ripping-hot pan before any fat, then tossing it off the heat with
-miso butter so the miso stays sweet instead of turning bitter.
-Tournament revisions cut hidden ingredients (no oil, no salt) and
-named the result so a reader can almost taste it.
-"""
+"""Sausages, grapes, rosemary — the grapes become the sauce."""
 
 import os
-from pathlib import Path
 
-LINE = (
-    "Blister frozen corn in a dry, ripping-hot pan till charred in spots; "
-    "off heat, toss with butter whisked with a spoon of miso "
-    "— smoky-sweet izakaya corn."
-)
+SAUSAGES = 4
+GRAPES_G = 300
+ROSEMARY = 2
+TEMP_C = 220
+MINUTES = 25
 
 
-def main() -> None:
-    # Exactly one line out; the trailing newline is the file terminator.
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+def recipe_line():
+    first = (
+        f"Roast {SAUSAGES} pork sausages with {GRAPES_G}g red grapes "
+        f"and {ROSEMARY} rosemary sprigs at {TEMP_C}°C for {MINUTES} min; "
+    )
+    second = "spoon burst grapes over crisp skins: jammy, wine-braised taste."
+    line = first + second
+    assert len(line) <= 160
+    return line
+
+
+def emit():
+    folder = os.environ["MAKEFUN_OUTPUT_DIR"]
+    os.makedirs(folder, exist_ok=True)
+    payload = (recipe_line() + "\n").encode("utf-8")
+    with open(os.path.join(folder, "entry.txt"), "wb") as fh:
+        fh.write(payload)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
