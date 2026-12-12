@@ -1,32 +1,20 @@
-"""Sausages, grapes, rosemary — the grapes become the sauce."""
+"""Write the one-line 3-ingredient recipe entry."""
 
 import os
+from pathlib import Path
 
-SAUSAGES = 4
-GRAPES_G = 300
-ROSEMARY = 2
-TEMP_C = 220
-MINUTES = 25
-
-
-def recipe_line():
-    first = (
-        f"Roast {SAUSAGES} pork sausages with {GRAPES_G}g red grapes "
-        f"and {ROSEMARY} rosemary sprigs at {TEMP_C}°C for {MINUTES} min; "
-    )
-    second = "spoon burst grapes over crisp skins: jammy, wine-braised taste."
-    line = first + second
-    assert len(line) <= 160
-    return line
+LINE = (
+    "Crisp 500g fresh gnocchi 4 min over medium in 80g butter "
+    "browned hazelnut-dark; fry 12 sage leaves 20s in the foam, "
+    "toss: nutty, crisp-pillowy, trattoria-rich."
+)
 
 
-def emit():
-    folder = os.environ["MAKEFUN_OUTPUT_DIR"]
-    os.makedirs(folder, exist_ok=True)
-    payload = (recipe_line() + "\n").encode("utf-8")
-    with open(os.path.join(folder, "entry.txt"), "wb") as fh:
-        fh.write(payload)
+def main():
+    out_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    emit()
+    main()
